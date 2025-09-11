@@ -1,0 +1,733 @@
+/*RESETEO Y ESTILOS GLOBALES*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: auto; /* crece según el contenido */
+  min-height: 100vh;    
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+
+/*1- BARRA SUPERIOR: redes sociales */
+aside.barra-superior {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%; 
+  z-index: 1100; 
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+}
+
+.redes-sociales {
+    padding: 3px 30px;
+    background-color: #d4a5f5;
+    text-align: right; /*alineacion a la derecha*/
+    border-width: 1px;
+    display: flex;
+    justify-content: flex-end; /* Mueve todo a la derecha */
+    gap: 4px; /* Espacio entre iconos */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.redes-sociales img {
+    width: 25px;   /* Ancho del logo */
+    height: auto;   /* Mantiene la proporción */
+    object-fit: contain; /*el elemnto se ajuste completamente dnetro del contenedro*/
+    border: 2.5px solid white;      /* 🔹 borde blanco */
+    border-radius: 50%;           /* 🔹 hace el borde redondo */       
+}
+
+
+h3.siguenos {
+    color: #eeeded;
+    font-family: 'arial';
+    font-size: medium;
+    text-align: right;
+    padding: 5px;
+}
+
+
+/*  2-HEADER: logo, barra de busqueda e iconos con nombres, barra de nav*/
+header {
+  display: flex;
+  align-items: center;
+  background-color: whitesmoke;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+  justify-content: space-between; /* distribuye logo, buscador, íconos */
+  padding-top: 3px;
+  font-size: 1rem;
+  padding: 0px 40px;
+  margin-top: 0px; 
+  top: 30px;
+  position: fixed;
+  left: 0;
+  width: 100%; 
+  z-index: 1000;          /* Para que quede encima */
+}
+
+/*Contenedor de la imagen*/
+.imagen-logo{
+    display: flex;
+    align-items: center;
+}
+
+/* Imagen del logo */
+header .imagen-logo img {
+  width: 130px;   /* Ajusta tamaño */
+  height: auto;   /* Mantiene proporción */
+  object-fit: contain; /* se ajusta al contenedor sin recortarse*/
+  display: block; /* Elimina espacio fantasma debajo de img */
+  margin-left: 20px;
+}
+
+/*contenedor de barra busqueda*/
+.busqueda {
+    flex: 1;                     /* Ocupa espacio central */
+    display: flex;
+    justify-content: center;     /* Centrar en el medio */
+    gap: 8px;
+}
+
+.busqueda input {
+    height: 35px;
+    padding: 5px 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    width: 500px;           /* Ancho fijo de la barra de búsqueda */
+    box-sizing: border-box;  /*El ancho y alto del elemento incluyen el padding y el border.*/
+    height: 35px;   
+}
+
+.busqueda button {
+    height: 35px;
+    padding: 0 15px;       /* Espacio interno del botón */
+    background: #6a0dad;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/*contenedor principal de iconos favo, carrito y cuenta*/
+.iconos-varios {
+    display: flex;             /* pone todos los iconos en una fila */
+    gap: 25px;                 /* espacio entre cada icono */
+    justify-content: flex-end; /* alineados a la derecha del header */
+    align-items: center;       /* centra verticalmente */
+}
+
+/*subcontenedor de las imagenes de los iconos*/
+.iconos-varios .icono {
+    display: flex;
+    flex-direction: column;    /* nombre debajo del icono */
+    align-items: center;       /* centra horizontalmente el nombre con el icono */
+    cursor: pointer;
+    font-size: medium;
+    color: #757583;
+    width: 50px; /* permite que la imagen tenga espacio */
+    font-family: 'Arial', Arial, sans-serif;
+}
+
+/*cambia color de la letra del elemnto cuando el cursor pasa por el*/
+.iconos-varios .icono:hover{
+    color: black;
+}
+
+.iconos-varios .icono img {
+    width: 40px;   /* ancho deseado */
+    height: auto;  /* mantiene la proporción */
+    object-fit: contain;
+    margin-bottom: 1px;
+    display: block;       /* espacio entre icono y nombre */
+}
+
+/* Menu de navegacion*/
+.navegacion-principal {
+    font-family: 'Arial', Helvetica, sans-serif;
+    text-align: center;
+    border-width: 1px;
+    display: flex;
+    font-weight: bold;
+    justify-content: center; /* Mueve todo al centro */
+    align-items: flex-end; 
+    font-size: medium;
+    color: rgb(128, 9, 231);
+    box-shadow: 0px 6px 6px rgba(0, 0, 0, 0.3); /* sombra inferior */
+    position: fixed;
+    z-index: 8;
+    gap: 40px;  /* Espacio entre iconos */
+    background-color: whitesmoke;
+    margin: 0;
+    padding: 4px;
+    top: 150px;
+    left: 0;
+    width: 100%; 
+    z-index: 1000;          /* Para que quede encima */
+}
+
+
+/* 2- MAIN = SECCIONES*/
+main {
+  padding: 0px;
+  margin-top: 120px;
+  background-color: #fdfdfd;
+  margin: 0px;
+}
+
+section {
+  margin: 0;
+  padding: 0;
+}
+
+/* SECCION INICIO: Ajustar el slider */
+#inicio {
+  width: 100%;
+  height: 100vh;  /* toda la altura de la pantalla */
+  margin: 0;
+  padding: 0;
+  margin-top: 170px;
+}
+
+/* Contenedor principal */
+.slider {
+  padding-top: 50px; /* si el header mide 80px */
+  width: 100%;
+  height: 100%;          /* altura fija */
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /*margin-top: 100px;      /* según tu header */
+  /*background: #000;     /* para que no quede franja blanca */
+  position: relative;
+}
+
+/* Cada slide ocupa todo el espacio */
+.slide {
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Imágenes dentro del slide */
+.slider .slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* llena el espacio sin deformarse */
+  display: none;     /* todas ocultas */
+}
+
+.slider .slides img.active {
+  display: block; /* solo la activa visible */
+}
+
+/* Flechas */
+button.prev, button.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgb(128, 9, 231);
+  color: white;
+  border: none;
+   z-index: 10; 
+  padding: 15px 15px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.slider .prev {
+  left: 20px; /* a la izquierda */
+}
+
+.slider .next {
+  right: 20px; /* a la derecha */
+}
+
+button:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+
+/*SECCION LIBROS*/
+#libros {
+  margin: 0;
+  padding: 0;
+  /*background-color: #eadbf7;*/
+  background: linear-gradient(to top, rgb(88, 88, 88), rgb(177, 107, 238), rgb(241, 196, 203) 60%, white);
+  width: 100%;
+  height: 90vh;  /* toda la altura de la pantalla */
+}
+
+h1 {
+    font-family: 'Arial', Helvetica, sans-serif;
+    color: white; 
+    font-style: normal;
+    text-align: center;
+    justify-content: center;
+    margin-top: 20px;
+    font-size: 3rem;
+    text-shadow: 7px 5px 5px  rgb(124, 121, 128); ;
+}
+
+/*Contendor principal del slider de libros*/
+.sliderDos {
+  position: relative;
+  width: 95%;
+  margin: auto;
+  overflow: hidden;
+}
+
+/*contendor secundarios de los libro*/
+.slider-container {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+/*contenedor con info de cada libro*/
+article.item {
+  min-width: 200px; /* ancho fijo para cada artículo */
+  margin: 10px;
+  text-align: center;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 10px;
+}
+
+/*imagen de cada libro*/
+article.item img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/*contenedor botones prev y next libros*/
+button.prev, button.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.6);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+button.prev { left: 10px; }
+button.next { right: 10px; }
+
+/*SECCION REGISTRARSE*/
+#registrarse {
+    min-height: 90vh;
+    height: auto !important;   /* fuerza a ignorar height:100vh de section */
+    overflow-y: auto;
+    padding: 70px 20px 50px;
+    scroll-margin-top: 80px;
+    background-image: url("../media/FONDO2.png");
+    }
+  
+/* titulo del Formulario */
+ h2 {
+    font-family: 'Arial', Helvetica, sans-serif;
+    color:  rgb(128, 9, 231);
+    font-style: normal;
+    text-align: center;
+    justify-content: center;
+    margin-top: 20px;
+   font-size: 2.5rem;
+}
+    
+/*contenedor del formulario*/
+.form-registro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 700px;
+    margin: 15px auto;
+    padding: 20px;
+    border: 3px solid  rgb(128, 9, 231);
+    border-radius: 8px;
+    background-color:  whitesmoke; /* color de respaldo */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 400px;
+    font-size: 16px;   /* tamaño general del texto */
+    color: #1f1e1e;       /* color general del texto */
+    font-family: 'Arial', sans-serif; /* tipo de letra */
+}
+
+/*informacion a solicitar al usuario o preguntas*/
+    .form-registro label {
+      font-weight: bold;
+    font-family: 'Arial', sans-serif;
+    }
+
+/*contenedor de las respuestas que ingresara el usuario*/
+    .form-registro input {
+      padding: 10px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+    }
+
+/*boton de envio*/
+.form-registro button {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background: #6a0dad;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.form-registro button:hover {
+  background: #1a013b;
+}
+
+.form-registro .terminos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: medium;
+  margin: 10px 0;
+}
+
+.form-registro .terminos a {
+  color: #6a0dad;  /* violeta */
+  text-decoration: none;
+}
+
+.form-registro .terminos a:hover {
+  text-decoration: underline;
+}
+
+/* Estilos generales de error */
+/* Estilo de error debajo del campo */
+.error {
+  color: red;
+  font-size: 14px;
+   font-size: 14px;
+  margin-top: 4px;
+  display: block;
+  font-family: 'arial';
+}
+
+/* Bordes dinámicos según validación */
+input .error {
+  border: 2px solid red;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+/* Contenido del modal */
+.modal-contenido {
+  background: #f9f9f9;
+  margin: 5% auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 70%;
+  max-height: 80%;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Simulación de hoja tipo PDF */
+.pdf-simulacion {
+  background: white;
+  padding: 30px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  font-family: "Times New Roman", serif;
+  line-height: 1.6;
+}
+
+/* Botón cerrar */
+.cerrar {
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.cerrar:hover {
+  color: red;
+}
+
+.contrato {
+  font-size: 18px;
+  font-family: 'Times New Roman';
+  font-weight: bold;
+}
+
+.modal-contenido ol li{
+  line-height: 1.5;
+  font-size: 16px;
+  font-family: 'Times New Roman', Times, serif;
+ 
+}
+
+.modal-contenido ol {
+  padding-left: 60px; 
+  font-size: 18px;
+}
+
+.aceptacion {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.titulocontrato{
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bold;
+  font-size: 18px;
+  text-align: center;
+
+}
+
+/*--------------------BLOQUE FINAL DE LA PAGINA---------------------------*/
+#bloquefinal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: center;        /* centra verticalmente los elementos */
+  gap: 30px;                  /* espacio entre contenedores */
+  padding: 5px 20px;
+  background-color: whitesmoke;  /* opcional: para dar contraste */
+  font-family: 'Arial';
+  margin: 0;
+  justify-content: space-between;
+}
+
+#bloquefinal .logo img {
+  max-width: 140px; /* ajusta el tamaño del logo */
+}
+
+#bloquefinal aside .datos {
+  flex: 1; /* ocupa el espacio central */
+}
+
+aside .redes {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px; /* espacio entre el texto y los iconos */
+}
+
+h3.siguenos2 {
+  margin-bottom: 10px; 
+  font-size: 18px;
+  color: #333;
+  text-align: center;
+}
+
+#bloquefinal .redes .iconos {
+  display: flex;
+  justify-content: center;
+  gap: 15px; /* espacio entre iconos */
+  border-radius: 50%; /* opcional: hace que el fondo sea circular */
+}
+
+#bloquefinal .redes .iconos img {
+  width: 35px;
+  height: 35px;
+  transition: transform 0.3s ease-in-out;;
+  cursor: pointer;
+}
+
+#bloquefinal .redes .iconos img:hover {
+  transform: scale(1.2);
+}
+
+#bloquefinal .datos h3,
+#bloquefinal .correo,
+#bloquefinal .atencion,
+#bloquefinal .horario { 
+  color: rgb(128, 9, 231);
+  font-size: medium;
+}
+
+.siguenos2 {
+color: white;
+text-decoration: none;
+font-size: medium;
+text-align: center;
+}
+
+aside .datos p {
+  font-size: medium;
+  line-height: 1.5; 
+}
+
+aside .datos {
+padding: 15px;
+  border-radius: 8px;
+  width: 390px; /* opcional */
+  color:black;
+  line-height: 1.5; 
+}
+
+aside .libro {
+  display: flex;          /* coloca .ayuda y .reclamacion uno al lado del otro */
+  justify-content: space-between;
+   flex-direction: column; /* ahora se apilan uno debajo del otro */
+  align-items: flex-start; /* alinea arriba ambos contenedores */
+  gap: 15px;              /* espacio entre ellos */
+}
+
+.reclamacion {
+  display: flex;
+  flex-direction: column;  /* título arriba, imagen abajo */
+  align-items: center;     /* centra la imagen y el texto en el eje horizontal */
+  text-align: center;      /* centra el texto */
+}
+
+.reclamacion img {
+  max-width: 100px; /* ajusta tamaño de la imagen */
+  height: auto;
+}
+
+aside .libro h3 {
+  color: rgb(128, 9, 231);
+  font-size: medium;
+  text-align: center;
+}
+
+#bloquefinal .nosotros {
+  padding: 15px;
+  border-radius: 8px;
+  width: 190px; /* opcional */
+}
+
+#bloquefinal .nosotros h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: rgb(128, 9, 231);
+}
+
+#bloquefinal .nosotros a {
+  margin: 6px 0;         /* Espacio entre enlaces */
+  padding: 5px;
+  color: black;
+  text-decoration: none;
+  border-radius: 5px;
+  display: block;       /* cada enlace en una línea */
+  cursor: pointer; 
+}
+
+#bloquefinal .nosotros p{
+  font-family: 'Arial';
+  font-size: medium;
+  line-height: 1.5;
+}
+
+#bloquefinal .categorias {
+  padding: 15px;
+  border-radius: 8px;
+  width: 140px; /* opcional */
+  color:black;
+}
+
+#bloquefinal .categorias h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: rgb(128, 9, 231);
+}
+
+#bloquefinal .categorias a {
+  margin: 6px 0;         /* Espacio entre enlaces */
+  padding: 5px;
+  text-decoration: none;
+  border-radius: 5px;
+  display: block;       /* cada enlace en una línea */
+  cursor: pointer; 
+  line-height: 1.0;
+    text-decoration: none;   /* sin subrayado */
+  color: inherit;          /* usa mismo color que el texto padre */
+}
+
+#bloquefinal .categorias a:focus, 
+#bloquefinal .categorias a:active { 
+  text-decoration: none;       /* sin subrayado */
+  background: none !important; /* sin fondo */
+}
+
+.imagencontacto img {
+  max-width: 110px; /* ajusta el tamaño del logo */
+  align-items: center;
+}
+
+.ayuda {
+  padding: 15px;
+  border-radius: 8px;
+  width: 220px; /* opcional */
+  color:black;
+  align-items: flex-start
+}
+
+.ayuda h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: rgb(128, 9, 231);
+ text-align: start;
+}
+
+.ayuda a {
+  margin: 6px 0;         /* Espacio entre enlaces */
+  padding: 5px;
+  text-decoration: none;
+  border-radius: 5px;
+  display: block;       /* cada enlace en una línea */
+  cursor: pointer; 
+  line-height: 1.0;
+    text-decoration: none;   /* sin subrayado */
+  color: inherit;          /* usa mismo color que el texto padre */
+}
+
+#bloquefinal .nosotros a:hover,
+#bloquefinal .categorias a:hover,
+#bloquefinal .datos a:hover,
+#bloquefinal .ayuda-preguntas a:hover,
+#bloquefinal .reclamacion a:hover {
+  color: rgb(128, 9, 231);
+  text-decoration: none;       /* sin subrayado */
+  background: none !important; /* sin fondo */
+}
+
+.copyright {
+  position: relative;         /* se queda al final del contenido */
+  width: 100vw;               /* ocupa todo el ancho de la ventana */
+  background-color: #d4a5f5;    /* franja oscura */
+  color: #fff;                /* texto blanco */
+  font-size: 14px;
+  padding: 10px 0;            /* espacio arriba y abajo */
+  text-align: center;         /* centra el texto */
+  white-space: nowrap;        /* evita que se parta en varias líneas */
+}

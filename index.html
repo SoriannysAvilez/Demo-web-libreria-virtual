@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Tienda de Libros</title>
+</head>
+<body>
+   <script src="formulario.js"></script>
+   
+  <!--Barra de redes sociales -->
+  <aside class="barra-superior">
+    <div class="redes-sociales">
+        <h3 class="siguenos">Síguenos en: </h3>
+
+        <a href="https://tiktok.com" target="_blank"><img src="media/7 (1).png" alt="Tiktok"></a>
+        <a href="https://facebook.com" target="_blank"><img src="media/5 (1).png" alt="Facebook"></a>
+        <a href="https://instagram.com" target="_blank"><img src="media/6 (1).png" alt="Instagram"></a>
+      </div>
+  </aside>
+
+  <!-- Haedarer: Contenedores: logo, formulario de busqueda, iconos de usuario y menu de navegacion -->
+  <header>
+    
+    <div class="imagen-logo">
+      <img src="media/Logo_libreria_minimalista_verde-removebg-preview.png" alt="Logo de la librería">
+    </div>
+
+    <form class="busqueda">
+      <input type="text" placeholder="Encuentra tu libro aquí...">
+      <button type="submit">BUSCAR</button>
+    </form>
+
+    <div class="iconos-varios">
+        <div class="icono">
+          <img src="media/2 (1).png" alt="Favoritos">
+          <span>Favoritos</span>
+        </div>
+        <div class="icono">
+          <img src="media/4 (1).png" alt="Carrito">
+          <span>Carrito</span>
+        </div>
+        <div class="icono">
+           <img src="media/3 (1).png" alt="Mi Cuenta">
+           <span>Cuenta</span>
+        </div>
+    </div>
+
+    <!-- Menu de navegacion con enclaces internos de la pag-->
+    <nav class="navegacion-principal">
+        <a href="#inicio">INICIO</a>
+        <a href="#libros">LIBROS</a>
+        <a href="#autores">ARTICULOS</a>
+        <a href="#registrarse">REGISTRARSE</a>
+    </nav>
+  </header>
+
+  <!-- Contenido: Secciones de Inicio, Libros, registrarase(formulario) y bloque final -->
+  <main>
+    
+    <section id="inicio">
+
+      <div class="slider">
+        <button class="prev">&#10094;</button>
+        
+        <div class="slides">
+        <img src="media/Banner1.png" alt="Promoción novelas" class="active">
+        <img src="media/marcalibros.png" alt="Marcalibros decorativos">
+        <img src="media/leamos.png" alt="Campaña de lectura">
+        </div>
+      
+        <button class="next">&#10095;</button>
+      </div>
+    </section>
+
+   
+    <section id="libros">
+      
+      <div class="sliderDos">
+        <br>
+        <h1> 📖  LIBROS </h1>
+        <br>
+        <button class="prev">&#10094;</button>
+      
+        <div class="slider-container">
+          
+          <article class="item">
+          <img src="media/TENTACION.jpg" alt="Libro Tentación">
+          <h3>TENTACIÓN</h3>
+          <p>S/ 125.00</p>
+          </article>
+
+          <article class="item">
+          <img src="media/NOV BOSS.jpeg" alt="Libro Boss">
+          <h3>BOSS</h3>
+          <p>S/ 130.00</p>
+          </article>
+
+          <article class="item">
+          <img src="media/perfecto-caos-amores-caoticos-1.jpg" alt="Libro Perfecto Caos">
+          <h3>PERFECTO CAOS</h3>
+          <p>S/ 99.00</p>
+          </article>
+
+          <article class="item">
+          <img src="media/SIGUE MI VOZ2.jpg" alt="Libro Sigue mi voz">
+          <h3>SIGUE MI VOZ</h3>
+          <p>S/ 60.00</p>
+          </article>
+
+          <article class="item">
+          <img src="media/TOCH.jpg" alt="Libro Touchdown">
+          <h3>TOUCHDOWN</h3>
+          <p>S/ 60.00</p>
+          </article>
+
+          <article class="item">
+          <img src="media/bratva.webp" alt="Libro Bratva">
+          <h3>BRATVA</h3>
+          <p>S/ 50.00</p>
+          </article>
+
+          <article class="item">
+          <img src="media/vendidam.jpg" alt="Libro Vendida">
+          <h3>VENDIDA</h3>
+          <p>S/ 50.00</p>
+          </article>
+
+      </div>
+      
+      <button class="next">&#10095;</button>
+      
+      </div>
+    </section>
+
+    <section id="registrarse">
+
+      <h2 class="tituloFormulario">📝 REGISTRO DE USUARIO</h2>
+
+      <form id="formRegistro" class="form-registro" novalidate>
+    
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Nombre Apellido" required pattern="^[a-zA-Z\s]+$">
+      <span class="error" id="error-nombre"></span>
+
+      <label for="email">Correo Electrónico:</label>
+      <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
+      <span class="error" id="error-email"></span>
+
+      <label for="password">Contraseña:</label>
+      <input type="password" id="password" name="password" placeholder="********" required minlength="8">
+      <span class="error" id="error-password"></span>
+
+      <label for="password2">Confirmar contraseña:</label>
+      <input type="password" id="password2" name="password2" placeholder="********" required>
+      <span class="error" id="error-password2"></span>
+
+      <label class="terminos">
+      <input type="checkbox" id="terminos">
+      Acepto los <a href="#" id="abrirTerminos">términos y condiciones</a>
+      </label>
+      <span id="error-terminos" class="error"></span>
+
+      <button type="submit">Registrarse</button>
+  
+    </form>
+
+    <!-- Modal de Términos -->
+  <div id="modalTerminos" class="modal">
+    
+    <div class="modal-contenido">
+      <span class="cerrar">&times;</span>
+      <h2>Términos y Condiciones</h2>
+      <br>
+      <p class="titulocontrato"><strong>CONTRATO DE REGISTRO DE USUARIO </strong></p>
+      <br>
+      <p class="contrato">Al crear una cuenta en esta plataforma, el usuario declara que:</p>
+      <br>
+      <ol>
+      <li>La información proporcionada es veraz, completa y actualizada.</li> 
+      <li>El usuario se compromete a utilizar los servicios de conformidad con la legislación vigente.</li>
+      <li>Se compromete a no realizar actos que puedan afectar la seguridad, disponibilidad o integridad del sistema.</li>  
+      <li>Acepta que el incumplimiento puede derivar en suspensión de la cuenta.</li> 
+      <li>La administración se reserva el derecho de modificar, actualizar o suspender los presentes términos en cualquier momento, 
+      notificando oportunamente dichos cambios a los usuarios registrados.</li>
+      </ol>
+      <br>
+      <p class="aceptacion">La aceptación de este contrato constituye un acuerdo legal vinculante entre el usuario y la plataforma.</p>
+    </div>
+  </div>
+  </section>
+
+
+  <section id="bloquefinal">
+
+    <div class="logo">
+      <img src="media/Logo_libreria_minimalista_verde-removebg-preview.png" alt="Logo de la librería">
+    </div>
+
+    <aside class="nosotros">
+      <h3>Sobre Nosotros</h3>
+      <a href="#nuestrahistoria">Nuestra historia</a>
+      <a href="#tienda">Nuestra tienda</a>
+      <a href="#trabaja">Trabaja con nosotros</a>
+
+      <h3>Información</h3>
+       <p>Leyendo S.A.C.</p>
+       <p>Ruc: 20600000000</p>
+    </aside>
+      
+    <aside class="categorias">
+      <h3>Categorias</h3>
+      <a href="#amor">Amor</a>
+      <a href="#comedia">Comedia</a>
+      <a href="#trabaja">Drama</a>
+      <a href="#mafia">Acción</a>
+      <a href="#nebula18">Nébula (+18)</a>
+      <a href="#nebula21">Nébula (+21)</a>
+    </aside>
+
+    <aside class="datos">
+      <div class="imagencontacto">
+      <img src="media/contactanos.png" alt="Imagen de contactanos">
+      </div>
+      <h3>Contactanos:</h3>
+      <p class="correo">📧 Correo:</p>
+      <p>info@leyendo.com</p>
+      <p class="atencion">📱 Atención Online:</p>
+      <p> WhatsApp 990000000</p>
+      <p class="horario">⏲ Horario de Atencion:</p>
+      <p>Lun-Sab 10am - 6pm.</p>
+    </aside>
+    
+    <aside class="ayuda-preguntas"> 
+      <div class="ayuda">
+          <h3>Ayuda</h3>
+          <a href="preguntas">Preguntas frecuentes</a>
+          <a href="#envio">Políticas de envio</a>
+          <a href="#privacidad">Políticas de privacidad</a>
+          <a href="#devoluciones">Políticas de devoluciones</a>
+          <a href="#terminos">Terminos y Condiciones</a>
+      </div>
+    </aside>
+     
+    <aside class="redes">
+
+      <div class="reclamacion">
+          <h3> Libro de Reclamaciones </h3>
+          <img src="media/libroreclafinal.png" alt="Libro de Reclamaciones">
+      </div>
+
+      <h3 class="siguenos2">Síguenos en: </h3>
+
+      <div class="iconos">
+        <a href="https://tiktok.com" target="_blank">
+        <img src="media/7 (1).png" alt="Tiktok">
+        </a>
+        <a href="https://facebook.com" target="_blank">
+        <img src="media/5 (1).png" alt="Facebook">
+        </a>
+        <a href="https://instagram.com" target="_blank">
+        <img src="media/6 (1).png" alt="Instagram">
+      </a>
+      </div>
+    </aside>
+
+  </div>
+  </main>
+   
+  <footer class="copyright">
+    © 2025 Leyendo S.A.C. | Todos los derechos reservados
+  </footer>
+
+</body>
+</html>
